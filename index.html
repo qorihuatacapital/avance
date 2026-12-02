@@ -200,14 +200,14 @@ function cobPanel(items){return '<div class="box"><p style="margin:0 0 6px;font-
 function cobBadge(emp){var k=load(cobKey(emp));return k&&k.est?'<span class="cbadge '+k.est+'">'+(k.est==="Cobrado"?"Cobrado":k.est==="Parcial"?"Cobro parcial":"Cobro pendiente")+'</span>':''}
 var E_WHO="entry.444919183", E_EMP="entry.964281956", E_NOTA="entry.312012141";
 var STEPS=[
-["entry.1746248518","Cálculo de planillas","28–30 y 1–2","--s1"],
+["entry.1746248518","Cálculo de planillas","30 y 1–2","--s1"],
 ["entry.1695383682","Estados de cuenta del mes anterior","1–3","--s2"],
 ["entry.1647268038","Detracciones de compras y ventas","3–4","--s3"],
 ["entry.1120043919","PDT 601 – PLAME","3–8","--s4"],
-["entry.1451663362","Registro de compras y ventas","5–9","--s5"],
-["entry.1736869074","PDT 621 – IGV Renta","9–13","--s6"],
-["entry.1978994010","Reporte tributario de deudas – informativo al cliente","14–15","--s7"],
-["entry.577253973","Conciliaciones bancarias y provisiones","16–27","--s8"]];
+["entry.1451663362","Registro de compras y ventas","1–9","--s5"],
+["entry.1736869074","PDT 621 – IGV Renta","10–14","--s6"],
+["entry.1978994010","Reporte tributario de deudas – informativo al cliente","15–16","--s7"],
+["entry.577253973","Conciliaciones bancarias y provisiones","17–28","--s8"]];
 var EMP={
 Brenda:["AGRO EXPORT PAIJAN S.A.C.","CUIDARTE SALUD Y BIENESTAR INTEGRAL S.A.C","EXCELSIOR FOOD E.I.R.L.","INMOBILIARIA YUPANPY SERVICIOS GENERALES S.A.C","LUXANG HOLDING S.A.C.","LZD SOLUCIONES CORPORATIVAS E.I.R.L.","ODONTOLOGIA INTEGRAL ESPECIALIZADA S.A.C","QORIHUATA CAPITAL PERU S.A.C.","REAL.T INMOBILIARIA S.A.C.","RODRIGUEZ CRIOLLO SAMUEL","THE ONE THING E.I.R.L.","UNA NUEVA NACION S.A.C"],
 Stefany:["2MTEXTIL S.A.C.","EXUS S.A.C","EXUS SERVICIOS GENERALES S.A.C","IZANGO 360 S.A.C.","IZANGO SELVA 360 SOCIEDAD ANONIMA CERRADA","KORIQINTI INMOBILIARIA S.A.C","LOPEZ & JORDAN SERVICIOS GENERALES S.A.C.","ROMIFER E.I.R.L"],
@@ -498,7 +498,7 @@ if(!p.some(function(x){return x>0})&&!na.some(function(x){return x})&&!nota.trim
 ((w==="Kathy"||w==="Jenny")?["Kathy","Jenny"]:[w]).forEach(function(w){var mes=r[11];if(mes.indexOf("2026-11")===0&&dt<new Date(2026,10,14))mes="2026-10 · octubre";var k=mes+"|"+w+"|"+emp,old=REM[k];if(!old||dt.getTime()>=old.ts){REM[k]={p:p,na:na,nota:nota.trim(),b:b,ts:dt.getTime(),t:fh(dt)}}REMEMP[w+"|"+emp]=1;});});
 refrescar(true)}).catch(function(){});}
 var AVK="avisoEECC:2026-10:Brenda";
-function avisoEECC(n){
+function avisoEECC(n){return;
 if(n!=="Brenda"||load(AVK)||document.getElementById("avx"))return;
 var o=document.createElement("div");o.id="avx";
 o.style.cssText="position:fixed;inset:0;background:rgba(27,27,47,.55);display:flex;align-items:center;justify-content:center;z-index:9999;padding:16px";
