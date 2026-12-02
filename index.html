@@ -459,7 +459,7 @@ function p8de(prov,conc){var a=[pctParte(prov),pctParte(conc)].filter(function(x
 function estCls(v){var a=atrasoMeses(v);return v==="na"?"sna":a===null?"svacio":a===0?"sok":"satr"}
 function tagMes(v){var a=atrasoMeses(v);return a===0?'<small class="okm">✓ al día</small>':a?'<small class="atrm">atraso '+a+' mes'+(a>1?'es':'')+'</small>':''}
 function selMes(cls,v){return '<select class="'+cls+' smes '+estCls(v)+(new Date()>plazo(P8)&&atrasoMeses(v)!==0&&v!=="na"?' venc8':'')+'"><option value="">— elegir mes —</option>'+mesesOpc().map(function(x){return '<option value="'+x+'"'+(x===v?' selected':'')+'>'+mlbl(x)+'</option>'}).join('')+'<option value="na"'+(v==="na"?' selected':'')+'>No aplica</option></select>'+tagMes(v)}
-function aldiaDe(emp){return ALDIA[MES_SEL+"|"+who+"|"+emp]||{}}
+function aldiaDe(emp){var r=ALDIA[MES_SEL+"|"+who+"|"+emp];if(r&&(r.prov||r.conc))return r;var bm="",best=null,ms=MES_SEL.slice(0,7);Object.keys(ALDIA).forEach(function(k){var q=k.split("|");if(q[1]===who&&q[2]===emp&&q[0].slice(0,7)<ms&&q[0]>bm&&(ALDIA[k].prov||ALDIA[k].conc)){bm=q[0];best=ALDIA[k]}});return best||{}}
 function tdsAldia(r){return '<td class="tdm">'+selMes("sprov",r.prov||"")+'</td><td class="tdm">'+selMes("sconc",r.conc||"")+'</td>'}
 function enviarAldia(emp,prov,conc){var reg={prov:prov,conc:conc};((who==="Kathy"||who==="Jenny")?["Kathy","Jenny"]:[who]).forEach(function(w){ALDIA[MES_SEL+"|"+w+"|"+emp]=reg});
 return fetch(UP_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({accion:"aldia",k:UP_K,who:who,emp:emp,mes:MES_SEL,prov:prov,conc:conc})}).then(function(r){return r.json()})}
