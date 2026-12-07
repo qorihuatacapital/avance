@@ -99,12 +99,17 @@ input[type=text]{flex:1;min-width:180px;font:inherit;font-size:14px;padding:9px 
 .tabs .tb{display:flex;gap:6px}.tabs .tb button{flex:1;padding:11px 8px;border:1px solid var(--ln);border-radius:10px;background:#fff;font:inherit;font-weight:700;font-size:15px;cursor:pointer;color:var(--fg)}
 .bal-c{background:#fff;border:1px solid var(--ln);border-radius:10px}.bal-c>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:10px 12px;font-weight:700}.bal-c>summary::-webkit-details-marker{display:none}
 .bal-c>summary .bn{flex:1}.bal-c>summary .bq{font-size:12px;color:#666;font-weight:400}.bal-c[open]>summary{border-bottom:1px solid var(--ln)}
-.bal-body{padding:8px 12px 12px;display:grid;grid-template-columns:1fr 1fr;gap:10px 18px}.bal-g{grid-column:1/-1;font-weight:800;color:#4f35c8;font-size:13px;margin-top:4px;border-bottom:2px solid #e4e1f7;padding-bottom:2px}
-.bal-i{display:flex;flex-direction:column;gap:3px}.bal-i>span{font-size:12.5px;font-weight:700}.bal-b{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
-.bal-b select,.bal-b input,.bal-n input{font:inherit;font-size:13px;padding:5px 4px;border:1px solid var(--ln);border-radius:7px;background:#fff;max-width:100%}.bal-b input{width:110px}.bal-n{grid-column:1/-1}.bal-n input{width:100%}
-.bal-b select.off,.bal-b input.off{opacity:.35}.bal-pc{font-weight:800;text-align:center;border-radius:7px;padding:4px 8px;font-size:13px;min-width:64px}.bal-pc.ok{background:#d9f2dc;color:#1b5e20}.bal-pc.mid{background:#fff3cd;color:#8a6100}.bal-pc.bad{background:#fde0e0;color:#b71c1c}.bal-pc.na{color:#999;font-weight:400;font-size:11px}
+.bal-body{padding:6px 12px 12px}
+.bal-t{display:grid;grid-template-columns:28px minmax(220px,2.2fr) 1.2fr 1.2fr 1.2fr 1.3fr;border:1px solid #e4e1f7;border-radius:8px;overflow:hidden;margin-top:8px}
+.bal-t>div{padding:6px 8px;border-bottom:1px solid #eee;display:flex;align-items:center;font-size:13px}
+.bal-t .gh{grid-column:1/-1;background:#4f35c8;color:#fff;font-weight:800;font-size:13px;letter-spacing:.3px}
+.bal-t .ch{background:#efedfb;color:#4f35c8;font-weight:700;font-size:11.5px;text-transform:uppercase}
+.bal-t .nn{color:#999;font-weight:700;justify-content:center}.bal-t .lb{font-weight:700}.bal-t .z{background:#fafafe}
+.bal-t select,.bal-t input{width:100%;font:inherit;font-size:13px;padding:5px 4px;border:1px solid var(--ln);border-radius:7px;background:#fff}
+.bal-t .vac{color:#ccc;justify-content:center}.bal-n{margin-top:10px}.bal-n input{width:100%;font:inherit;font-size:13px;padding:6px;border:1px solid var(--ln);border-radius:7px}
+.bal-t select.off,.bal-t input.off{opacity:.35}.bal-pc{font-weight:800;text-align:center;border-radius:7px;padding:4px 8px;font-size:13px;min-width:64px}.bal-pc.ok{background:#d9f2dc;color:#1b5e20}.bal-pc.mid{background:#fff3cd;color:#8a6100}.bal-pc.bad{background:#fde0e0;color:#b71c1c}.bal-pc.na{color:#999;font-weight:400;font-size:11px}
 .bal-k{display:flex;gap:8px;flex-wrap:wrap}.bal-k div{flex:1;min-width:150px;background:#f1effd;border-radius:9px;padding:7px 10px;font-size:12px}.bal-k b{display:block;font-size:19px;color:#4f35c8}
-@media (max-width:820px){.bal-body{grid-template-columns:1fr}.bal-b select{flex:1 1 30%}}
+@media (max-width:820px){.bal-t{grid-template-columns:24px 1fr 1fr}.bal-t .ch{display:none}.bal-t .lb{grid-column:2/-1}.bal-t .nn{grid-row:span 3}.bal-t .vac{display:none}}
 .tabs .tb button.on{background:var(--nv);border-color:var(--nv);color:#fff}
 .chips{display:flex;flex-wrap:nowrap;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
 .chips button{flex:none;display:flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid var(--ln);border-radius:18px;background:#fff;font:inherit;font-size:12.5px;cursor:pointer;white-space:nowrap}
@@ -310,13 +315,16 @@ function balInp(f,v,ph,off,w){return '<input data-bf="'+f+'" value="'+esc(v||"")
 function balPc(d){var v=[],n=0;BITEMS.forEach(function(it){if(!it.id||it.k==="info"||it.k==="nota")return;var x=d[it.id];if(x)n++;
 if(it.k==="est"){if(x&&BPTS[x]!=null)v.push(BPTS[x])}else if(x==="Sí"){v.push(BPTS[d[it.id+"e"]]!=null?BPTS[d[it.id+"e"]]:0)}});
 if(!v.length)return n?{t:"No aplica",c:"na",n:n}:{t:"Sin registrar",c:"na",n:0};var p=Math.round(v.reduce(function(a,b){return a+b},0)/v.length);return {t:p+"%",c:p>=100?"ok":p>0?"mid":"bad",p:p,n:n,ok:v.filter(function(x){return x>=100}).length,tot:v.length}}
-function balCampo(it,d){if(it.g)return '<div class="bal-g">'+esc(it.g)+'</div>';
-if(it.k==="nota")return '<div class="bal-i"><span>'+esc(it.t)+'</span><div class="note">'+esc(it.txt)+'</div></div>';
-var h='<div class="bal-i"><span>'+esc(it.t)+'</span><div class="bal-b">';
-if(it.k==="info"||it.k==="est"){h+=balSel(it.id,d[it.id]||"",it.o,"Elegir");if(it.falta)h+=balInp(it.id+"f",d[it.id+"f"],"¿Qué meses faltan?",d[it.id]!=="Faltan meses","150px")}
-else{var on=d[it.id]==="Sí";h+=balSel(it.id,d[it.id]||"",it.o||BTN,it.q)+balSel(it.id+"e",d[it.id+"e"]||"",BEST,"¿Cómo van?",!on)+balSel(it.id+"h",d[it.id+"h"]||"",balMeses(),it.m,!on);if(it.monto)h+=balInp(it.id+"m",d[it.id+"m"],"Monto mensual S/",!on)}
-return h+'</div></div>'}
-function balCuerpo(c,d){return BITEMS.map(function(it){return balCampo(it,d)}).join("")+'<div class="bal-n"><span style="font-size:12.5px;font-weight:700">Nota</span><input data-bf="nota" maxlength="300" value="'+esc(d.nota||"")+'" placeholder="Nota (opcional): lo que falta, lo que no cuadra, etc."></div>'}
+function balCuerpo(c,d){var h='',n=0,z=false;
+BITEMS.forEach(function(it){
+if(it.g){h+=(h?'</div>':'')+'<div class="bal-t"><div class="gh">'+esc(it.g)+'</div><div class="ch"></div><div class="ch">Punto</div><div class="ch">¿Tiene?</div><div class="ch">¿Cómo van?</div><div class="ch">Hasta / mes</div><div class="ch">Detalle</div>';return}
+n++;z=!z;var zc=z?' z':'',cel=function(x){return '<div class="'+zc+'">'+x+'</div>'},vac='<div class="vac'+zc+'">—</div>';
+h+='<div class="nn'+zc+'">'+n+'</div><div class="lb'+zc+'">'+esc(it.t)+'</div>';
+if(it.k==="nota"){h+='<div class="'+zc+'" style="grid-column:span 4;color:#666;font-size:12px">'+esc(it.txt)+'</div>';return}
+if(it.k==="info"){h+=cel(balSel(it.id,d[it.id]||"",it.o,"Elegir"))+vac+vac+vac;return}
+if(it.k==="est"){h+=vac+cel(balSel(it.id,d[it.id]||"",it.o,"Elegir"))+vac+(it.falta?cel(balInp(it.id+"f",d[it.id+"f"],"Meses que faltan",d[it.id]!=="Faltan meses")):vac);return}
+var on=d[it.id]==="Sí";h+=cel(balSel(it.id,d[it.id]||"",it.o||BTN,"Elegir"))+cel(balSel(it.id+"e",d[it.id+"e"]||"",BEST,"Elegir",!on))+cel(balSel(it.id+"h",d[it.id+"h"]||"",balMeses(),it.m,!on))+(it.monto?cel(balInp(it.id+"m",d[it.id+"m"],"Monto mensual S/",!on)):vac)});
+return h+'</div><div class="bal-n"><span style="font-size:12.5px;font-weight:700">Nota</span><input data-bf="nota" maxlength="300" value="'+esc(d.nota||"")+'" placeholder="Nota (opcional): lo que falta, lo que no cuadra, etc."></div>'}
 function balQ(pc){return pc.tot?(pc.ok+" de "+pc.tot+" puntos listos"):(pc.n?"":"sin registrar")}
 function balFila(c,i){var d=balDe(c.emp),pc=balPc(d);
 return '<details class="bal-c" data-bi="'+i+'"'+(BALOPEN[c.emp]?' open':'')+'><summary><span class="bn">'+esc(c.emp)+'</span><span class="bq" data-bq="'+i+'">'+balQ(pc)+'</span><span class="bal-pc '+pc.c+'" data-bpc="'+i+'">'+pc.t+'</span></summary><div class="bal-body">'+balCuerpo(c,d)+'</div></details>'}
